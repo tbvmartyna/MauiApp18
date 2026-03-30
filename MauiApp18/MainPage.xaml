@@ -1,0 +1,69 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiApp18.MainPage">
+
+    <ScrollView>
+        <Grid Padding="20" RowSpacing="10">
+            <Label Grid.Row="0"
+                   Text="Notatka"
+                   FontSize="24"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"/>
+            <Entry Grid.Row="1"
+                   x:Name="TytulEntry"
+                   Placeholder="Tytuł notatki"
+                   FontSize="16"
+                   ClearButtonVisibility="WhileEditing" />
+            <Editor Grid.Row="2"
+                    x:Name="TrescEditor"
+                    Placeholder="Treść notatki..."
+                    AutoSize="TextChanges"
+                    HeightRequest="70"
+                    FontSize="14" />
+            <Button Grid.Row="3"
+                    x:Name="ZapiszButton"
+                    Text="Dodaj notatkę"
+                    BackgroundColor="DarkBLue"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    Clicked="OnZapiszCLicked" />
+            <Label Grid.Row="4"
+                    x:Name="LicznikLabel"
+                    Text="Notatek: 0"
+                    FontSize="13"
+                    TextColor="Gray"
+                    HorizontalOptions="Center" />
+            <CollectionView Grid.Row="5"
+                            x:Name="NotatkiLista"
+                            SelectionMode="Single"
+                            SelectionChanged="OnNotatkaSelected">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="{Binding Tytul}"
+                                   FontSize="16"
+                                   FontAttributes="Bold"/>
+                            <Label Text="{Binding Tresc}"
+                                   FontSize="14"
+                                   TextColor="Gray"
+                                   MaxLines="2"/>
+                            <Label Text="{Binding DataUtworzenia, StringFormat='{0:dd.MM.yyyy}'}"
+                                   FontSize="11"
+                                   TextColor="LightGray" />
+                            
+                        </VerticalStackLayout>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+                
+                
+            </CollectionView>
+
+
+
+
+
+        </Grid>
+    </ScrollView>
+
+</ContentPage>
